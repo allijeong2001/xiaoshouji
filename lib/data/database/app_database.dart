@@ -2,6 +2,10 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 import 'package:xiaoshouji/core/constants.dart';
 
+// 向下游 repository 暴露 sqflite 符号（如 ConflictAlgorithm），
+// 避免每个仓库重复 import。
+export 'package:sqflite/sqflite.dart';
+
 /// 本地数据库单例。纯本地存储，不上云。
 /// 所有业务表都含 mask_id 列并建索引，从物理层面支持面具隔离。
 class AppDatabase {

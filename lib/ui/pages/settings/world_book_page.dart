@@ -190,7 +190,8 @@ class _WorldBookEditorPageState extends State<WorldBookEditorPage> {
   @override
   void initState() {
     super.initState();
-    _book = widget.book ?? WorldBook(id: IdUtils.prefixed('wb'));
+    _book = widget.book ??
+        WorldBook(id: IdUtils.prefixed('wb'), name: '新世界书');
     _name = TextEditingController(text: _book.name);
     _content = TextEditingController(text: _book.content);
     _keys = TextEditingController(text: _book.primaryKeys.join(','));

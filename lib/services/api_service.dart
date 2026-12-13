@@ -258,7 +258,7 @@ class ApiService {
         UrlUtils.buildChatCompletionsUrl(channel.baseUrl, customPath: channel.apiPath);
     if (url.isEmpty) throw const ApiException('尚未配置有效的 API Base URL。');
     try {
-      final response = await _dio.post<ResponseBody>(
+      final response = await _dio.post<dynamic>(
         url,
         options: Options(
           headers: {'Authorization': 'Bearer ${channel.apiKey}'},
@@ -290,7 +290,8 @@ class ApiService {
     } on ApiException {
       rethrow;
     } on DioException catch (e) {
-      if (e.error is ApiException) throw e.error;
+      final inner = e.error;
+      if (inner is ApiException) throw inner;
       throw ApiException.fromStatus(e.response?.statusCode);
     } catch (e) {
       if (e is ApiException) rethrow;

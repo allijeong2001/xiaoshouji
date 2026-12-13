@@ -9,7 +9,7 @@ import 'package:xiaoshouji/providers/mask_provider.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // 极简风：状态栏黑色图标
-  await SystemChrome.setSystemUIOverlayStyle(
+  SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.dark,

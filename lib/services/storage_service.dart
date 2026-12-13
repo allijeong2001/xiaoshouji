@@ -28,7 +28,7 @@ class StorageService {
     final ext = p.extension(source.path).isEmpty
         ? '.jpg'
         : p.extension(source.path);
-    final dest = p.join(dir, '${IdUtils.newId()}$ext');
+    final dest = p.join(dir.path, '${IdUtils.newId()}$ext');
     await source.copy(dest);
     return dest;
   }
@@ -42,7 +42,7 @@ class StorageService {
       options: Options(responseType: ResponseType.bytes),
     );
     final dir = await _appDir('sticker');
-    final dest = p.join(dir, '${IdUtils.newId()}.img');
+    final dest = p.join(dir.path, '${IdUtils.newId()}.img');
     final file = File(dest);
     await file.writeAsBytes(response.data ?? <int>[]);
     return dest;
