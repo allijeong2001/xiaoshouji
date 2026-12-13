@@ -14,6 +14,16 @@ AI 虚拟角色陪伴 App。微信风格 UI + iMessage 气泡动效 + 多面具�
 
 ---
 
+## 📦 下载安装（安卓）
+
+**v1.0.0 直接下载**：https://github.com/allijeong2001/xiaoshouji/releases/download/v1.0.0/xiaoshouji-release.apk
+
+或在仓库 **Releases** 页查看全部版本：https://github.com/allijeong2001/xiaoshouji/releases
+
+下载后在安卓手机上打开 APK 安装即可（需允许「安装未知来源应用」）。此链接无需登录、永久有效。
+
+---
+
 ## 一、如何打包出 APK（全自动）
 
 仓库托管在 GitHub 后，**只需把代码 push 到 `main` 分支**，`.github/workflows/build-apk.yml` 会自动触发：
